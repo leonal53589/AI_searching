@@ -1,0 +1,28 @@
+# Compiled binaries
+backend/server
+*.exe
+*.out
+
+# Object files
+*.o
+*.obj
+
+# API credentials - IMPORTANT: Keep your API key secure!
+config/api_config.json
+
+# Editor and IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log
+
+# Temporary files
+*.tmp

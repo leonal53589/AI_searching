@@ -1,0 +1,13 @@
+{
+    "api_url": "https://api.openai.com/v1/chat/completions",
+    "api_key": "YOUR_API_KEY_HERE",
+    "model": "gpt-3.5-turbo",
+    "description": "Configuration template - copy this to api_config.json and add your API key",
+    "instructions": [
+        "1. Copy this file to api_config.json: cp api_config.template.json api_config.json",
+        "2. Replace YOUR_API_KEY_HERE with your actual API key",
+        "3. Get OpenAI API key from: https://platform.openai.com/api-keys",
+        "4. For Anthropic Claude, update api_url to: https://api.anthropic.com/v1/messages",
+        "5. Never commit api_config.json with your real API key!"
+    ]
+}
