@@ -345,4 +345,7 @@ All three options are free for basic use:
 
 ---
 
-For more information, see [README.md](README.md) and [QUICKSTART.md](QUICKSTART.md)
+For more information, see:
+- [Main README](../README.md)
+- [Quick Start Guide](QUICKSTART.md)
+- [中文文档](../README_CN.md)

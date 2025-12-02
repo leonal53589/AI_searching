@@ -56,6 +56,10 @@ nano config/api_config.json
 
 详细说明请参阅 [REMOTE_ACCESS_CN.md](REMOTE_ACCESS_CN.md)
 
+---
+
+**返回：** [主 README](../README_CN.md) | [English Docs](../README.md)
+
 ## 常用命令
 
 ### 构建
@@ -214,4 +218,4 @@ brew install curl
 
 ---
 
-完整文档请参阅 README.md 或 README_CN.md
+完整文档请参阅 [README_CN.md](../README_CN.md) 或 [README.md](../README.md)

@@ -1,60 +1,111 @@
+<div align="center">
+
 # AI Search Engine
 
-A full-stack search engine powered by AI, featuring a modern frontend built with HTML, CSS, and JavaScript, and a robust C++ backend server.
+**A lightweight, high-performance AI-powered search engine built with C++ and modern web technologies**
+
+[中文文档](README_CN.md) | [English Documentation](README.md)
+
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![C++](https://img.shields.io/badge/C++-11-blue.svg)](https://isocpp.org/)
+[![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS-lightgrey.svg)](https://github.com)
+
+[Features](#features) • [Quick Start](#quick-start) • [Documentation](#documentation) • [Configuration](#configuration-options) • [Contributing](#contributing)
+
+</div>
+
+---
+
+## Table of Contents
+
+- [Features](#features)
+- [Quick Start](#quick-start)
+- [Documentation](#documentation)
+- [Project Structure](#project-structure)
+- [Prerequisites](#prerequisites)
+- [Setup Instructions](#setup-instructions)
+- [Configuration Options](#configuration-options)
+- [Remote Access](#remote-access)
+- [Usage](#usage)
+- [Troubleshooting](#troubleshooting)
+- [Development](#development)
+- [Technical Details](#technical-details)
+- [Security Notes](#security-notes)
+- [Contributing](#contributing)
+- [License](#license)
+
+---
 
 ## Features
 
-- **Modern Web Interface**: Clean, responsive design with gradient themes
-- **AI-Powered Search**: Integrates with AI APIs (OpenAI, Claude, DeepSeek, etc.)
-- **C++ Backend**: High-performance HTTP server built from scratch
-- **JSON Configuration**: Easy API configuration through JSON file
-- **Real-time Results**: Asynchronous search with loading states
-- **Example Queries**: Quick-start buttons for common searches
-- **Remote Access**: Access from any device, anywhere with internet tunneling
-- **Optional Authentication**: Secure your server with username/password protection
+✨ **Modern Web Interface** - Clean, responsive design with gradient themes
+🤖 **AI-Powered Search** - Integrates with OpenAI, Claude, DeepSeek, and more
+⚡ **High-Performance C++ Backend** - Built from scratch with multithreading support
+🔧 **Easy Configuration** - Simple JSON-based API configuration
+🌐 **Remote Access Ready** - Access from anywhere with built-in tunneling support
+🔒 **Optional Authentication** - Secure your server with HTTP Basic Auth
+🚀 **Real-time Results** - Asynchronous search with loading states
 
-## Remote Access
+---
 
-By default, the server runs locally on `localhost:8080`. To access it from any device worldwide (not just your local network):
+## Quick Start
 
-1. **Enable authentication** (recommended):
-   ```json
-   {
-       "enable_auth": true,
-       "auth_username": "your_username",
-       "auth_password": "strong_password"
-   }
-   ```
+Get up and running in 3 simple steps:
 
-2. **Start the server** as usual
+```bash
+# 1. Clone and navigate to project
+cd ai-search-engine
 
-3. **Run the remote access script**:
-   ```bash
-   ./remote-access.sh
-   ```
+# 2. Configure your API key
+nano config/api_config.json    # Add your API key
 
-4. Choose your tunneling service (ngrok, localtunnel, or cloudflared)
+# 3. Build and run
+./start.sh
+```
 
-5. **Share the public URL** with anyone!
+**Access at:** `http://localhost:8080`
 
-For detailed instructions, see [REMOTE_ACCESS.md](REMOTE_ACCESS.md)
+📚 **For detailed instructions, see:** [Quick Start Guide](docs/QUICKSTART.md)
+
+---
+
+## Documentation
+
+| Document | Description |
+|----------|-------------|
+| [📖 Quick Start Guide](docs/QUICKSTART.md) | Fast setup and basic usage |
+| [🌐 Remote Access Guide](docs/REMOTE_ACCESS.md) | Access from any device worldwide |
+| [🇨🇳 中文快速开始](docs/QUICKSTART_CN.md) | 中文快速入门指南 |
+| [🇨🇳 中文远程访问指南](docs/REMOTE_ACCESS_CN.md) | 中文远程访问指南 |
 
 ## Project Structure
 
 ```
 ai-search-engine/
-├── frontend/
-│   ├── index.html      # Main HTML page
-│   ├── style.css       # Styling
-│   └── script.js       # Frontend logic
-├── backend/
-│   ├── server.cpp      # C++ HTTP server
-│   ├── json.hpp        # JSON library
-│   └── Makefile        # Build configuration
-├── config/
-│   └── api_config.json # API configuration
-└── README.md           # This file
+├── 📁 frontend/
+│   ├── index.html           # Main HTML page
+│   ├── style.css            # Styling
+│   └── script.js            # Frontend logic
+├── 📁 backend/
+│   ├── server.cpp           # C++ HTTP server
+│   ├── json.hpp             # JSON library (nlohmann/json)
+│   ├── Makefile             # Build configuration
+│   └── server               # Compiled executable
+├── 📁 config/
+│   ├── api_config.json      # API configuration (your keys here)
+│   └── api_config.template.json  # Configuration template
+├── 📁 docs/
+│   ├── QUICKSTART.md        # Quick start guide (English)
+│   ├── QUICKSTART_CN.md     # Quick start guide (中文)
+│   ├── REMOTE_ACCESS.md     # Remote access guide (English)
+│   └── REMOTE_ACCESS_CN.md  # Remote access guide (中文)
+├── start.sh                 # Quick start script
+├── remote-access.sh         # Remote access setup script
+├── README.md                # This file
+└── README_CN.md             # 中文说明文档
 ```
+
+---
 
 ## Prerequisites
 
@@ -178,6 +229,33 @@ The backend supports any OpenAI-compatible API:
 - **Anthropic**: Claude (update api_url to Claude endpoint)
 - **Local Models**: Any OpenAI-compatible local server
 
+---
+
+## Remote Access
+
+Make your search engine accessible from anywhere in the world:
+
+### Quick Setup
+
+```bash
+# Terminal 1: Start the server
+./start.sh
+
+# Terminal 2: Run remote access script
+./remote-access.sh
+```
+
+Choose from three tunneling services:
+- **ngrok** - Most reliable, requires free account
+- **localtunnel** - No signup needed, simple setup
+- **cloudflared** - Fast, powered by Cloudflare
+
+**📚 Full guide:** [Remote Access Documentation](docs/REMOTE_ACCESS.md)
+
+**Security Note:** Always enable authentication when using remote access!
+
+---
+
 ## Troubleshooting
 
 ### Port Already in Use
@@ -271,27 +349,68 @@ make
 
 ## Security Notes
 
-- Keep your API key secure and never commit it to version control
-- The server binds to all interfaces (0.0.0.0) - consider firewall rules
-- Input validation is performed on both frontend and backend
-- CORS is enabled for development - restrict in production
+⚠️ **Important Security Considerations:**
 
-## License
-
-This project is open source and available for educational purposes or personal exploration.
-
-## Contributing
-
-Feel free to submit issues and enhancement requests!
-
-## Credits
-
-Built with:
-- C++ (Backend)
-- HTML5, CSS3, JavaScript (Frontend)
-- nlohmann/json (JSON parsing)
-- libcurl (HTTP client)
+- 🔑 Keep your API key secure - never commit it to version control
+- 🔒 Always add `api_config.json` to `.gitignore`
+- 🌐 The server binds to `0.0.0.0` - configure firewall rules if needed
+- ✅ Input validation is performed on both frontend and backend
+- 🛡️ Enable authentication when using remote access
+- 📝 CORS is enabled for development - restrict in production
 
 ---
 
+## Contributing
+
+Contributions are welcome! Here's how you can help:
+
+1. 🍴 Fork the repository
+2. 🌿 Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. 💾 Commit your changes (`git commit -m 'Add amazing feature'`)
+4. 📤 Push to the branch (`git push origin feature/amazing-feature`)
+5. 🎉 Open a Pull Request
+
+**Bug Reports & Feature Requests:** Please use the [GitHub Issues](https://github.com/yourusername/ai-search-engine/issues) page.
+
+---
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+Free for educational purposes and personal exploration.
+
+---
+
+## Acknowledgments
+
+Built with ❤️ using:
+
+- **Backend:** C++11 with custom HTTP server implementation
+- **Frontend:** Vanilla HTML5, CSS3, and JavaScript
+- **Libraries:**
+  - [nlohmann/json](https://github.com/nlohmann/json) - JSON parsing
+  - [libcurl](https://curl.se/libcurl/) - HTTP client
+
+---
+
+## Support
+
+If you find this project useful, please consider:
+
+- ⭐ Starring the repository
+- 🐛 Reporting bugs and issues
+- 📖 Improving documentation
+- 💡 Suggesting new features
+
+---
+
+<div align="center">
+
 **Happy Searching!** 🚀
+
+Made with passion for AI and clean code
+
+[⬆ Back to Top](#ai-search-engine)
+
+</div>

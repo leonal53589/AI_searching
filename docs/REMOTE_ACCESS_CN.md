@@ -345,4 +345,7 @@
 
 ---
 
-更多信息，请参阅 [README_CN.md](README_CN.md) 和 [QUICKSTART_CN.md](QUICKSTART_CN.md)
+更多信息，请参阅：
+- [主 README](../README_CN.md)
+- [快速开始指南](QUICKSTART_CN.md)
+- [English Docs](../README.md)

@@ -56,6 +56,10 @@ nano config/api_config.json
 
 See [REMOTE_ACCESS.md](REMOTE_ACCESS.md) for detailed instructions.
 
+---
+
+**Back to:** [Main README](../README.md) | [中文文档](../README_CN.md)
+
 ## Common Commands
 
 ### Building
@@ -211,4 +215,4 @@ Once the server is running:
 
 ---
 
-For complete documentation, see README.md
+For complete documentation, see [README.md](../README.md)

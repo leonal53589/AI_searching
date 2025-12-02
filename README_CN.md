@@ -1,60 +1,111 @@
+<div align="center">
+
 # AI 搜索引擎
 
-一个由 AI 驱动的全栈搜索引擎，拥有使用 HTML、CSS 和 JavaScript 构建的现代化前端，以及强大的 C++ 后端服务器。
+**基于 C++ 和现代 Web 技术构建的轻量级、高性能 AI 搜索引擎**
+
+[English Documentation](README.md) | [中文文档](README_CN.md)
+
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![C++](https://img.shields.io/badge/C++-11-blue.svg)](https://isocpp.org/)
+[![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS-lightgrey.svg)](https://github.com)
+
+[功能特性](#功能特性) • [快速开始](#快速开始) • [文档](#文档) • [配置选项](#配置选项) • [贡献](#贡献)
+
+</div>
+
+---
+
+## 目录
+
+- [功能特性](#功能特性)
+- [快速开始](#快速开始)
+- [文档](#文档)
+- [项目结构](#项目结构)
+- [前置要求](#前置要求)
+- [设置说明](#设置说明)
+- [配置选项](#配置选项)
+- [远程访问](#远程访问)
+- [使用方法](#使用方法)
+- [故障排除](#故障排除)
+- [开发](#开发)
+- [技术细节](#技术细节)
+- [安全注意事项](#安全注意事项)
+- [贡献](#贡献)
+- [许可证](#许可证)
+
+---
 
 ## 功能特性
 
-- **现代化 Web 界面**：简洁、响应式设计，带有渐变主题
-- **AI 驱动搜索**：集成 AI API（OpenAI、Claude、DeepSeek 等）
-- **C++ 后端**：从零构建的高性能 HTTP 服务器
-- **JSON 配置**：通过 JSON 文件轻松配置 API
-- **实时结果**：异步搜索，带有加载状态
-- **示例查询**：常见搜索的快速启动按钮
-- **远程访问**：通过互联网隧道从任何设备、任何地方访问
-- **可选身份验证**：使用用户名/密码保护你的服务器
+✨ **现代化 Web 界面** - 简洁、响应式设计，带有渐变主题
+🤖 **AI 驱动搜索** - 集成 OpenAI、Claude、DeepSeek 等
+⚡ **高性能 C++ 后端** - 从零构建，支持多线程
+🔧 **轻松配置** - 基于 JSON 的简单 API 配置
+🌐 **远程访问就绪** - 内置隧道支持，随处访问
+🔒 **可选身份验证** - 使用 HTTP 基本认证保护服务器
+🚀 **实时结果** - 异步搜索，带有加载状态
 
-## 远程访问
+---
 
-默认情况下，服务器在 `localhost:8080` 本地运行。要从世界各地的任何设备访问（不仅限于本地网络）：
+## 快速开始
 
-1. **启用身份验证**（推荐）：
-   ```json
-   {
-       "enable_auth": true,
-       "auth_username": "your_username",
-       "auth_password": "strong_password"
-   }
-   ```
+三步即可运行：
 
-2. **照常启动服务器**
+```bash
+# 1. 克隆并进入项目
+cd ai-search-engine
 
-3. **运行远程访问脚本**：
-   ```bash
-   ./remote-access.sh
-   ```
+# 2. 配置你的 API 密钥
+nano config/api_config.json    # 添加你的 API 密钥
 
-4. 选择你的隧道服务（ngrok、localtunnel 或 cloudflared）
+# 3. 构建并运行
+./start.sh
+```
 
-5. **与任何人分享公共 URL**！
+**访问地址：** `http://localhost:8080`
 
-详细说明请参阅 [REMOTE_ACCESS_CN.md](REMOTE_ACCESS_CN.md)
+📚 **详细说明请参阅：** [快速开始指南](docs/QUICKSTART_CN.md)
+
+---
+
+## 文档
+
+| 文档 | 描述 |
+|------|------|
+| [📖 快速开始指南](docs/QUICKSTART_CN.md) | 快速设置和基本使用 |
+| [🌐 远程访问指南](docs/REMOTE_ACCESS_CN.md) | 从任何设备访问 |
+| [🇺🇸 English Quick Start](docs/QUICKSTART.md) | English quick start guide |
+| [🇺🇸 English Remote Access Guide](docs/REMOTE_ACCESS.md) | English remote access guide |
 
 ## 项目结构
 
 ```
 ai-search-engine/
-├── frontend/
-│   ├── index.html      # 主 HTML 页面
-│   ├── style.css       # 样式文件
-│   └── script.js       # 前端逻辑
-├── backend/
-│   ├── server.cpp      # C++ HTTP 服务器
-│   ├── json.hpp        # JSON 库
-│   └── Makefile        # 构建配置
-├── config/
-│   └── api_config.json # API 配置
-└── README.md           # 本文件
+├── 📁 frontend/
+│   ├── index.html           # 主 HTML 页面
+│   ├── style.css            # 样式文件
+│   └── script.js            # 前端逻辑
+├── 📁 backend/
+│   ├── server.cpp           # C++ HTTP 服务器
+│   ├── json.hpp             # JSON 库 (nlohmann/json)
+│   ├── Makefile             # 构建配置
+│   └── server               # 编译后的可执行文件
+├── 📁 config/
+│   ├── api_config.json      # API 配置（你的密钥）
+│   └── api_config.template.json  # 配置模板
+├── 📁 docs/
+│   ├── QUICKSTART.md        # 快速开始指南（英文）
+│   ├── QUICKSTART_CN.md     # 快速开始指南（中文）
+│   ├── REMOTE_ACCESS.md     # 远程访问指南（英文）
+│   └── REMOTE_ACCESS_CN.md  # 远程访问指南（中文）
+├── start.sh                 # 快速启动脚本
+├── remote-access.sh         # 远程访问设置脚本
+├── README.md                # 英文说明文档
+└── README_CN.md             # 本文件
 ```
+
+---
 
 ## 前置要求
 
@@ -174,10 +225,37 @@ http://localhost:8080
 
 后端支持任何与 OpenAI 兼容的 API：
 
-- **OpenAI**：GPT-3.5、GPT-4
 - **DeepSeek**：deepseek-chat（已配置）
+- **OpenAI**：GPT-3.5、GPT-4
 - **Anthropic**：Claude（更新 api_url 到 Claude 端点）
 - **本地模型**：任何与 OpenAI 兼容的本地服务器
+
+---
+
+## 远程访问
+
+让你的搜索引擎可以从世界任何地方访问：
+
+### 快速设置
+
+```bash
+# 终端 1：启动服务器
+./start.sh
+
+# 终端 2：运行远程访问脚本
+./remote-access.sh
+```
+
+从三种隧道服务中选择：
+- **ngrok** - 最可靠，需要免费账户
+- **localtunnel** - 无需注册，简单设置
+- **cloudflared** - 快速，由 Cloudflare 提供支持
+
+**📚 完整指南：** [远程访问文档](docs/REMOTE_ACCESS_CN.md)
+
+**安全提示：** 使用远程访问时请务必启用身份验证！
+
+---
 
 ## 故障排除
 
@@ -272,27 +350,68 @@ make
 
 ## 安全注意事项
 
-- 保护好你的 API 密钥，切勿提交到版本控制系统
-- 服务器绑定到所有接口 (0.0.0.0) - 请考虑防火墙规则
-- 前端和后端都进行了输入验证
-- CORS 已启用用于开发 - 生产环境请限制
+⚠️ **重要安全考虑：**
 
-## 许可证
-
-本项目开源，可用于教育目的或者自行探索。
-
-## 贡献
-
-欢迎提交问题和增强请求！
-
-## 致谢
-
-构建工具：
-- C++（后端）
-- HTML5、CSS3、JavaScript（前端）
-- nlohmann/json（JSON 解析）
-- libcurl（HTTP 客户端）
+- 🔑 保护好你的 API 密钥 - 切勿提交到版本控制系统
+- 🔒 始终将 `api_config.json` 添加到 `.gitignore`
+- 🌐 服务器绑定到 `0.0.0.0` - 如需要请配置防火墙规则
+- ✅ 前端和后端都进行了输入验证
+- 🛡️ 使用远程访问时请启用身份验证
+- 📝 CORS 已启用用于开发 - 生产环境请限制
 
 ---
 
+## 贡献
+
+欢迎贡献！你可以这样帮助：
+
+1. 🍴 Fork 本仓库
+2. 🌿 创建特性分支 (`git checkout -b feature/amazing-feature`)
+3. 💾 提交你的更改 (`git commit -m 'Add amazing feature'`)
+4. 📤 推送到分支 (`git push origin feature/amazing-feature`)
+5. 🎉 创建 Pull Request
+
+**Bug 报告和功能请求：** 请使用 [GitHub Issues](https://github.com/yourusername/ai-search-engine/issues) 页面。
+
+---
+
+## 许可证
+
+本项目采用 MIT 许可证 - 详见 [LICENSE](LICENSE) 文件。
+
+可免费用于教育目的和个人探索。
+
+---
+
+## 致谢
+
+使用 ❤️ 构建：
+
+- **后端：** C++11 自定义 HTTP 服务器实现
+- **前端：** 原生 HTML5、CSS3 和 JavaScript
+- **库：**
+  - [nlohmann/json](https://github.com/nlohmann/json) - JSON 解析
+  - [libcurl](https://curl.se/libcurl/) - HTTP 客户端
+
+---
+
+## 支持
+
+如果你觉得这个项目有用，请考虑：
+
+- ⭐ 给仓库加星
+- 🐛 报告 bug 和问题
+- 📖 改进文档
+- 💡 提出新功能建议
+
+---
+
+<div align="center">
+
 **祝你搜索愉快！** 🚀
+
+用热情打造 AI 和简洁代码
+
+[⬆ 回到顶部](#ai-搜索引擎)
+
+</div>
