@@ -6,8 +6,8 @@
 # 1. 导航到项目目录
 cd ai-search-engine
 
-# 2. 配置您的 API 密钥
-nano config/api_config.json    # 添加您的 API 密钥
+# 2. 配置你的 API 密钥
+nano config/api_config.json    # 添加你的 API 密钥
 
 # 3. 构建并运行（自动化）
 ./start.sh
@@ -17,6 +17,44 @@ cd backend
 make
 ./server
 ```
+
+## 使用场景
+
+### 本地测试（无需远程访问）
+
+仅在本地机器上测试：
+
+```bash
+# 只需启动服务器
+./start.sh
+
+# 访问地址：http://localhost:8080
+```
+
+### 远程访问（从任何设备访问）
+
+使你的搜索引擎可通过互联网从任何地方访问（内网穿透）：
+
+```bash
+# 1. 启用身份验证（推荐用于安全）
+nano config/api_config.json
+# 设置 "enable_auth": true 并更改用户名/密码
+
+# 2. 在当前终端启动服务器
+./start.sh
+
+# 3. 打开一个新终端，然后运行远程访问脚本
+./remote-access.sh
+
+# 4. 选择隧道服务（ngrok/localtunnel/cloudflared）
+# 5. 点击或与任何人分享生成的 ngrok URL！
+```
+
+**重要提示：** 你需要同时运行两个终端：
+- 终端 1：运行 `./start.sh`（服务器必须保持运行）
+- 终端 2：运行 `./remote-access.sh`（隧道必须保持运行）
+
+详细说明请参阅 [REMOTE_ACCESS_CN.md](REMOTE_ACCESS_CN.md)
 
 ## 常用命令
 
@@ -54,21 +92,23 @@ curl -X POST http://localhost:8080/api/search \
 
 ## API 配置示例
 
+### DeepSeek（默认配置）
+```json
+{
+    "api_url": "https://api.deepseek.com/v1/chat/completions",
+    "api_key": "sk-your-key-here",
+    "model": "deepseek-chat",
+    "enable_auth": false
+}
+```
+
 ### OpenAI (GPT)
 ```json
 {
     "api_url": "https://api.openai.com/v1/chat/completions",
     "api_key": "sk-your-key-here",
-    "model": "gpt-3.5-turbo"
-}
-```
-
-### DeepSeek
-```json
-{
-    "api_url": "https://api.deepseek.com/v1/chat/completions",
-    "api_key": "sk-your-key-here",
-    "model": "deepseek-chat"
+    "model": "gpt-3.5-turbo",
+    "enable_auth": false
 }
 ```
 
@@ -77,7 +117,20 @@ curl -X POST http://localhost:8080/api/search \
 {
     "api_url": "https://api.anthropic.com/v1/messages",
     "api_key": "sk-ant-your-key-here",
-    "model": "claude-3-sonnet-20240229"
+    "model": "claude-3-sonnet-20240229",
+    "enable_auth": false
+}
+```
+
+### 启用身份验证（用于远程访问）
+```json
+{
+    "api_url": "https://api.deepseek.com/v1/chat/completions",
+    "api_key": "sk-your-key-here",
+    "model": "deepseek-chat",
+    "enable_auth": true,
+    "auth_username": "admin",
+    "auth_password": "YourSecurePassword123!"
 }
 ```
 
@@ -86,7 +139,8 @@ curl -X POST http://localhost:8080/api/search \
 {
     "api_url": "http://localhost:11434/api/chat",
     "api_key": "not-needed",
-    "model": "llama2"
+    "model": "llama2",
+    "enable_auth": false
 }
 ```
 
@@ -113,7 +167,7 @@ brew install curl
 ### API 密钥无效
 - 检查是否有多余的空格或引号
 - 验证密钥是否有适当的权限
-- 确保您有 API 额度
+- 确保你有 API 额度
 
 ## 文件位置
 

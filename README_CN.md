@@ -10,6 +10,34 @@
 - **JSON 配置**：通过 JSON 文件轻松配置 API
 - **实时结果**：异步搜索，带有加载状态
 - **示例查询**：常见搜索的快速启动按钮
+- **远程访问**：通过互联网隧道从任何设备、任何地方访问
+- **可选身份验证**：使用用户名/密码保护你的服务器
+
+## 远程访问
+
+默认情况下，服务器在 `localhost:8080` 本地运行。要从世界各地的任何设备访问（不仅限于本地网络）：
+
+1. **启用身份验证**（推荐）：
+   ```json
+   {
+       "enable_auth": true,
+       "auth_username": "your_username",
+       "auth_password": "strong_password"
+   }
+   ```
+
+2. **照常启动服务器**
+
+3. **运行远程访问脚本**：
+   ```bash
+   ./remote-access.sh
+   ```
+
+4. 选择你的隧道服务（ngrok、localtunnel 或 cloudflared）
+
+5. **与任何人分享公共 URL**！
+
+详细说明请参阅 [REMOTE_ACCESS_CN.md](REMOTE_ACCESS_CN.md)
 
 ## 项目结构
 
@@ -30,7 +58,7 @@ ai-search-engine/
 
 ## 前置要求
 
-运行项目前，请确保您已安装：
+运行项目前，请确保你已安装：
 
 - **C++ 编译器**：支持 C++11 的 g++ 或 clang
 - **libcurl**：用于 HTTP 请求
@@ -58,14 +86,14 @@ brew install curl
 
 ### 1. 配置 API 密钥
 
-编辑配置文件以添加您的 API 凭证：
+编辑配置文件以添加你的 API 凭证：
 
 ```bash
 cd config
 nano api_config.json
 ```
 
-将 `YOUR_API_KEY_HERE` 替换为您的实际 API 密钥：
+将 `YOUR_API_KEY_HERE` 替换为你的实际 API 密钥：
 
 ```json
 {
@@ -105,7 +133,7 @@ make
 cd backend && ./server
 ```
 
-您应该看到：
+你应该看到：
 ```
 Configuration loaded successfully
 API URL: https://api.deepseek.com/v1/chat/completions
@@ -116,7 +144,7 @@ Visit http://localhost:8080 in your browser
 
 ### 4. 访问应用
 
-打开您的 Web 浏览器并导航至：
+打开你的 Web 浏览器并导航至：
 
 ```
 http://localhost:8080
@@ -124,7 +152,7 @@ http://localhost:8080
 
 ## 使用方法
 
-1. **输入查询**：在搜索框中输入您的问题
+1. **输入查询**：在搜索框中输入你的问题
 2. **点击搜索**：按搜索按钮或按 Enter 键
 3. **查看结果**：AI 响应将显示在下方
 4. **尝试示例**：点击示例查询按钮进行快速搜索
@@ -133,11 +161,14 @@ http://localhost:8080
 
 ### API 配置 (`config/api_config.json`)
 
-| 字段      | 描述                             | 示例                                        |
-|-----------|----------------------------------|---------------------------------------------|
-| api_url   | API 端点 URL                     | `https://api.deepseek.com/v1/chat/completions` |
-| api_key   | 您的 API 认证密钥                | `sk-...`                                    |
-| model     | 使用的 AI 模型                   | `deepseek-chat`, `gpt-3.5-turbo`, `gpt-4`   |
+| 字段           | 描述                             | 示例                                        |
+|----------------|----------------------------------|---------------------------------------------|
+| api_url        | API 端点 URL                     | `https://api.deepseek.com/v1/chat/completions` |
+| api_key        | 你的 API 认证密钥                | `sk-...`                                    |
+| model          | 使用的 AI 模型                   | `deepseek-chat`, `gpt-3.5-turbo`, `gpt-4`   |
+| enable_auth    | 启用 HTTP 基本身份验证           | `true` 或 `false`                           |
+| auth_username  | 身份验证用户名                   | `admin`                                     |
+| auth_password  | 身份验证密码                     | `你的安全密码`                                |
 
 ### 支持的 AI 提供商
 
@@ -174,14 +205,14 @@ sudo dnf install libcurl-devel
 
 ### API 错误
 
-- 检查您的 API 密钥是否正确
-- 验证您是否有 API 额度/访问权限
-- 检查您的提供商的 API URL 是否正确
+- 检查你的 API 密钥是否正确
+- 验证你是否有 API 额度/访问权限
+- 检查你的提供商的 API URL 是否正确
 - 查看后端控制台的错误消息
 
 ### 编译错误
 
-确保您有 C++11 支持：
+确保你有 C++11 支持：
 
 ```bash
 g++ --version  # 应为 4.8.1 或更高版本
@@ -241,14 +272,14 @@ make
 
 ## 安全注意事项
 
-- 保护好您的 API 密钥，切勿提交到版本控制系统
+- 保护好你的 API 密钥，切勿提交到版本控制系统
 - 服务器绑定到所有接口 (0.0.0.0) - 请考虑防火墙规则
 - 前端和后端都进行了输入验证
 - CORS 已启用用于开发 - 生产环境请限制
 
 ## 许可证
 
-本项目开源，可用于教育目的。
+本项目开源，可用于教育目的或者自行探索。
 
 ## 贡献
 
@@ -264,4 +295,4 @@ make
 
 ---
 
-**祝您搜索愉快！** 🚀
+**祝你搜索愉快！** 🚀

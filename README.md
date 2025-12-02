@@ -5,11 +5,39 @@ A full-stack search engine powered by AI, featuring a modern frontend built with
 ## Features
 
 - **Modern Web Interface**: Clean, responsive design with gradient themes
-- **AI-Powered Search**: Integrates with AI APIs (OpenAI, Claude, etc.)
+- **AI-Powered Search**: Integrates with AI APIs (OpenAI, Claude, DeepSeek, etc.)
 - **C++ Backend**: High-performance HTTP server built from scratch
 - **JSON Configuration**: Easy API configuration through JSON file
 - **Real-time Results**: Asynchronous search with loading states
 - **Example Queries**: Quick-start buttons for common searches
+- **Remote Access**: Access from any device, anywhere with internet tunneling
+- **Optional Authentication**: Secure your server with username/password protection
+
+## Remote Access
+
+By default, the server runs locally on `localhost:8080`. To access it from any device worldwide (not just your local network):
+
+1. **Enable authentication** (recommended):
+   ```json
+   {
+       "enable_auth": true,
+       "auth_username": "your_username",
+       "auth_password": "strong_password"
+   }
+   ```
+
+2. **Start the server** as usual
+
+3. **Run the remote access script**:
+   ```bash
+   ./remote-access.sh
+   ```
+
+4. Choose your tunneling service (ngrok, localtunnel, or cloudflared)
+
+5. **Share the public URL** with anyone!
+
+For detailed instructions, see [REMOTE_ACCESS.md](REMOTE_ACCESS.md)
 
 ## Project Structure
 
@@ -132,16 +160,20 @@ http://localhost:8080
 
 ### API Configuration (`config/api_config.json`)
 
-| Field     | Description                          | Example                                    |
-|-----------|--------------------------------------|--------------------------------------------|
-| api_url   | API endpoint URL                     | `https://api.openai.com/v1/chat/completions` |
-| api_key   | Your API authentication key          | `sk-...`                                   |
-| model     | AI model to use                      | `gpt-3.5-turbo`, `gpt-4`, `claude-3`       |
+| Field          | Description                          | Example                                    |
+|----------------|--------------------------------------|--------------------------------------------|
+| api_url        | API endpoint URL                     | `https://api.deepseek.com/v1/chat/completions` |
+| api_key        | Your API authentication key          | `sk-...`                                   |
+| model          | AI model to use                      | `deepseek-chat`, `gpt-3.5-turbo`, `gpt-4`  |
+| enable_auth    | Enable HTTP basic authentication     | `true` or `false`                          |
+| auth_username  | Username for authentication          | `admin`                                    |
+| auth_password  | Password for authentication          | Your secure password                       |
 
 ### Supported AI Providers
 
 The backend supports any OpenAI-compatible API:
 
+- **DeepSeek**: deepseek-chat (configured by default)
 - **OpenAI**: GPT-3.5, GPT-4
 - **Anthropic**: Claude (update api_url to Claude endpoint)
 - **Local Models**: Any OpenAI-compatible local server
@@ -246,7 +278,7 @@ make
 
 ## License
 
-This project is open source and available for educational purposes.
+This project is open source and available for educational purposes or personal exploration.
 
 ## Contributing
 

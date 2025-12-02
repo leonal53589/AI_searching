@@ -18,6 +18,44 @@ make
 ./server
 ```
 
+## Usage Scenarios
+
+### Local Testing (No Remote Access)
+
+For testing on your local machine only:
+
+```bash
+# Just start the server
+./start.sh
+
+# Access at: http://localhost:8080
+```
+
+### Remote Access (Access from Any Device)
+
+To make your search engine accessible from anywhere via internet (intranet penetration):
+
+```bash
+# 1. Enable authentication (recommended for security)
+nano config/api_config.json
+# Set "enable_auth": true and change username/password
+
+# 2. Start the server in current terminal
+./start.sh
+
+# 3. Open a NEW terminal, then run remote access script
+./remote-access.sh
+
+# 4. Choose tunneling service (ngrok/localtunnel/cloudflared)
+# 5. Click or share the generated ngrok URL with anyone!
+```
+
+**Important:** You need TWO terminals running simultaneously:
+- Terminal 1: Running `./start.sh` (server must stay running)
+- Terminal 2: Running `./remote-access.sh` (tunnel must stay running)
+
+See [REMOTE_ACCESS.md](REMOTE_ACCESS.md) for detailed instructions.
+
 ## Common Commands
 
 ### Building
@@ -51,12 +89,23 @@ curl -X POST http://localhost:8080/api/search \
 
 ## API Configuration Examples
 
+### DeepSeek (Configured by default)
+```json
+{
+    "api_url": "https://api.deepseek.com/v1/chat/completions",
+    "api_key": "sk-your-key-here",
+    "model": "deepseek-chat",
+    "enable_auth": false
+}
+```
+
 ### OpenAI (GPT)
 ```json
 {
     "api_url": "https://api.openai.com/v1/chat/completions",
     "api_key": "sk-your-key-here",
-    "model": "gpt-3.5-turbo"
+    "model": "gpt-3.5-turbo",
+    "enable_auth": false
 }
 ```
 
@@ -65,7 +114,20 @@ curl -X POST http://localhost:8080/api/search \
 {
     "api_url": "https://api.anthropic.com/v1/messages",
     "api_key": "sk-ant-your-key-here",
-    "model": "claude-3-sonnet-20240229"
+    "model": "claude-3-sonnet-20240229",
+    "enable_auth": false
+}
+```
+
+### With Authentication Enabled (for remote access)
+```json
+{
+    "api_url": "https://api.deepseek.com/v1/chat/completions",
+    "api_key": "sk-your-key-here",
+    "model": "deepseek-chat",
+    "enable_auth": true,
+    "auth_username": "admin",
+    "auth_password": "YourSecurePassword123!"
 }
 ```
 
@@ -74,7 +136,8 @@ curl -X POST http://localhost:8080/api/search \
 {
     "api_url": "http://localhost:11434/api/chat",
     "api_key": "not-needed",
-    "model": "llama2"
+    "model": "llama2",
+    "enable_auth": false
 }
 ```
 

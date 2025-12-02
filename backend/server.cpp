@@ -17,6 +17,9 @@ struct APIConfig {
     std::string url;
     std::string api_key;
     std::string model;
+    bool enable_auth;
+    std::string auth_username;
+    std::string auth_password;
 };
 
 // Global config
@@ -43,10 +46,16 @@ bool loadConfig(const std::string& configPath) {
         g_config.url = config["api_url"];
         g_config.api_key = config["api_key"];
         g_config.model = config.value("model", "gpt-3.5-turbo");
+        g_config.enable_auth = config.value("enable_auth", false);
+        g_config.auth_username = config.value("auth_username", "");
+        g_config.auth_password = config.value("auth_password", "");
 
         std::cout << "Configuration loaded successfully" << std::endl;
         std::cout << "API URL: " << g_config.url << std::endl;
         std::cout << "Model: " << g_config.model << std::endl;
+        if (g_config.enable_auth) {
+            std::cout << "Authentication: Enabled" << std::endl;
+        }
 
         return true;
     } catch (const std::exception& e) {
@@ -165,6 +174,61 @@ std::string parsePostBody(const std::string& body, const std::string& key) {
     return urlDecode(value);
 }
 
+// Base64 decode helper (simple implementation)
+std::string base64_decode(const std::string& encoded) {
+    const std::string base64_chars =
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        "abcdefghijklmnopqrstuvwxyz"
+        "0123456789+/";
+
+    std::string decoded;
+    int val = 0;
+    int bits = -8;
+
+    for (unsigned char c : encoded) {
+        if (c == '=') break;
+        if (base64_chars.find(c) == std::string::npos) continue;
+
+        val = (val << 6) + base64_chars.find(c);
+        bits += 6;
+
+        if (bits >= 0) {
+            decoded.push_back(char((val >> bits) & 0xFF));
+            bits -= 8;
+        }
+    }
+
+    return decoded;
+}
+
+// Check basic authentication
+bool checkAuth(const std::string& request) {
+    if (!g_config.enable_auth) {
+        return true;  // Authentication disabled
+    }
+
+    // Look for Authorization header
+    size_t authPos = request.find("Authorization: Basic ");
+    if (authPos == std::string::npos) {
+        return false;  // No auth header
+    }
+
+    // Extract the base64 encoded credentials
+    size_t start = authPos + 21;  // Length of "Authorization: Basic "
+    size_t end = request.find("\r\n", start);
+    if (end == std::string::npos) {
+        return false;
+    }
+
+    std::string encoded = request.substr(start, end - start);
+    std::string decoded = base64_decode(encoded);
+
+    // Expected format: username:password
+    std::string expected = g_config.auth_username + ":" + g_config.auth_password;
+
+    return decoded == expected;
+}
+
 // Handle HTTP request
 void handleRequest(int clientSocket) {
     char buffer[4096] = {0};
@@ -176,6 +240,23 @@ void handleRequest(int clientSocket) {
     requestStream >> method >> path >> protocol;
 
     std::cout << "Received request: " << method << " " << path << std::endl;
+
+    // Check authentication if enabled
+    if (!checkAuth(request)) {
+        std::cout << "Authentication failed" << std::endl;
+        std::ostringstream httpResponse;
+        httpResponse << "HTTP/1.1 401 Unauthorized\r\n";
+        httpResponse << "WWW-Authenticate: Basic realm=\"AI Search Engine\"\r\n";
+        httpResponse << "Content-Type: text/html\r\n";
+        httpResponse << "Connection: close\r\n";
+        httpResponse << "\r\n";
+        httpResponse << "<html><body><h1>401 Unauthorized</h1><p>Authentication required</p></body></html>";
+
+        std::string fullResponse = httpResponse.str();
+        write(clientSocket, fullResponse.c_str(), fullResponse.length());
+        close(clientSocket);
+        return;
+    }
 
     std::string response;
     std::string contentType = "text/html";
